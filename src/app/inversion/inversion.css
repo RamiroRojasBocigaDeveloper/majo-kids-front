@@ -85,6 +85,7 @@
   border-radius: 14px;
   background: var(--icon-bg, var(--primary-pink));
   color: var(--icon-color, #fff);
+  opacity: 0.9;
 }
 .formula-icon.blue { background: linear-gradient(135deg, var(--primary-pink), #c97b7b); }
 .formula-icon.pink { background: linear-gradient(135deg, #ef6c00, #ffa726); }
