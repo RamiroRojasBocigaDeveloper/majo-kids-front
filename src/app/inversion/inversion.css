@@ -74,6 +74,23 @@
 .inversion-page .empty-inline { color: var(--subtle-text); font-size: 0.9rem; margin: 0; padding: 8px 0; }
 
 /* Fórmula */
+
+/* Colored icons for formula */
+.formula-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--icon-bg, var(--primary-pink));
+  color: var(--icon-color, #fff);
+}
+.formula-icon.blue { background: linear-gradient(135deg, var(--primary-pink), #c97b7b); }
+.formula-icon.pink { background: linear-gradient(135deg, #ef6c00, #ffa726); }
+.formula-icon.amber { background: linear-gradient(135deg, #ef6c00, #ffa726); }
+.formula-icon.red { background: linear-gradient(135deg, #c62828, #ef5350); }
+.formula-icon.green { background: linear-gradient(135deg, #2e7d32, #66bb6a); }
 .inversion-page .formula { display: flex; align-items: stretch; gap: 14px; flex-wrap: wrap; }
 .inversion-page .formula-box {
   flex: 1 1 200px; display: flex; flex-direction: column; gap: 4px;

@@ -14,7 +14,7 @@
     </div>
 
     <div class="mode-row">
-      <span class="mode-chip"><mat-icon>schedule</mat-icon>Inversión acumulada desde el corte</span>
+      <span class="mode-chip"><mat-icon>calendar_today</mat-icon>Inversión acumulada desde el corte</span>
       <span class="mode-hint">Incluye compras registradas, entradas iniciales de stock y la categoría Logística para surtir.</span>
     </div>
   </mat-card>
@@ -35,7 +35,10 @@
 
       <div class="formula">
         <div class="formula-box">
-          <span class="formula-label">Inversión inicial</span>
+          <div class="formula-head">
+            <span class="formula-icon blue"><mat-icon>trending_up</mat-icon></span>
+            <span class="formula-label">Inversión inicial</span>
+          </div>
           <strong>{{ d.saldoInicialMercancia | currency: 'COP' : 'symbol' : '1.0-0' }}</strong>
           <small>{{ d.productosConSaldoInicial || 0 }} productos en el corte</small>
         </div>
@@ -43,7 +46,10 @@
         <span class="formula-op">+</span>
 
         <div class="formula-box">
-          <span class="formula-label">Compras registradas</span>
+          <div class="formula-head">
+            <span class="formula-icon pink"><mat-icon>shopping_cart</mat-icon></span>
+            <span class="formula-label">Compras registradas</span>
+          </div>
           <strong>{{ d.comprasRegistradas | currency: 'COP' : 'symbol' : '1.0-0' }}</strong>
           <small>Módulo Compras</small>
         </div>
@@ -52,7 +58,10 @@
           <span class="formula-op">+</span>
 
           <div class="formula-box">
-            <span class="formula-label">Entradas iniciales</span>
+            <div class="formula-head">
+              <span class="formula-icon blue"><mat-icon>inventory</mat-icon></span>
+              <span class="formula-label">Entradas iniciales</span>
+            </div>
             <strong>{{ d.entradasIniciales | currency: 'COP' : 'symbol' : '1.0-0' }}</strong>
             <small>Stock inicial de productos</small>
           </div>
@@ -61,7 +70,10 @@
         <span class="formula-op">=</span>
 
         <div class="formula-box result">
-          <span class="formula-label">Inversión en mercancía</span>
+          <div class="formula-head">
+            <span class="formula-icon pink"><mat-icon>price_check</mat-icon></span>
+            <span class="formula-label">Inversión en mercancía</span>
+          </div>
           <strong>{{ d.inversionMercanciaTotal | currency: 'COP' : 'symbol' : '1.0-0' }}</strong>
           <small>Capital histórico en inventario</small>
         </div>
@@ -69,7 +81,10 @@
 
       <div class="formula formula-secondary">
         <div class="formula-box">
-          <span class="formula-label">Inversión en mercancía</span>
+          <div class="formula-head">
+            <span class="formula-icon pink"><mat-icon>price_check</mat-icon></span>
+            <span class="formula-label">Inversión en mercancía</span>
+          </div>
           <strong>{{ d.inversionMercanciaTotal | currency: 'COP' : 'symbol' : '1.0-0' }}</strong>
           <small>Inicial + compras registradas</small>
         </div>
@@ -77,7 +92,10 @@
         <span class="formula-op">+</span>
 
         <div class="formula-box">
-          <span class="formula-label">Gastos operativos</span>
+          <div class="formula-head">
+            <span class="formula-icon amber"><mat-icon>local_shipping</mat-icon></span>
+            <span class="formula-label">Gastos operativos</span>
+          </div>
           <strong>{{ d.gastosOperativos | currency: 'COP' : 'symbol' : '1.0-0' }}</strong>
           <small>Logística para surtir</small>
         </div>
@@ -85,7 +103,10 @@
         <span class="formula-op">=</span>
 
         <div class="formula-box result">
-          <span class="formula-label">Inversión total</span>
+          <div class="formula-head">
+            <span class="formula-icon red"><mat-icon>account_balance_wallet</mat-icon></span>
+            <span class="formula-label">Inversión total</span>
+          </div>
           <strong>{{ inversionTotal() | currency: 'COP' : 'symbol' : '1.0-0' }}</strong>
           <small>Mercancía + gastos operativos</small>
         </div>
@@ -187,7 +208,7 @@
         <button class="toggle-head" (click)="showEntradas.set(!showEntradas())"
                 [attr.aria-expanded]="showEntradas()" aria-label="Mostrar u ocultar entradas iniciales de stock">
           <div class="section-head compact">
-            <div class="section-icon small amber"><mat-icon>inventory_2</mat-icon></div>
+            <div class="section-icon small amber"><mat-icon>trending_up</mat-icon></div>
             <div class="section-titles">
               <span class="eyebrow">{{ entradasIniciales().length }} producto(s)</span>
               <h3>Entradas iniciales de stock</h3>
