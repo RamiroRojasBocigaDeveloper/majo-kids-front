@@ -24,64 +24,6 @@
   </div>
 
   <ng-container *ngIf="data() as d">
-    <div class="kpi-grid">
-      <div class="kpi-card accent-pink">
-        <div class="kpi-icon"><mat-icon>inventory_2</mat-icon></div>
-        <div class="kpi-info">
-          <span class="kpi-label">Inversión inicial en mercancía</span>
-          <span class="kpi-value">{{ d.saldoInicialMercancia | currency: 'COP' : 'symbol' : '1.0-0' }}</span>
-          <span class="kpi-sub">Valor del stock al corte inicial</span>
-        </div>
-      </div>
-
-      <div class="kpi-card accent-amber">
-        <div class="kpi-icon"><mat-icon>shopping_basket</mat-icon></div>
-        <div class="kpi-info">
-          <span class="kpi-label">Compras registradas</span>
-          <span class="kpi-value">{{ d.comprasRegistradas | currency: 'COP' : 'symbol' : '1.0-0' }}</span>
-          <span class="kpi-sub">Módulo Compras ({{ compras().length }} compra(s))</span>
-        </div>
-      </div>
-
-      <div class="kpi-card accent-blue">
-        <div class="kpi-icon"><mat-icon>inventory</mat-icon></div>
-        <div class="kpi-info">
-          <span class="kpi-label">Valor del inventario actual</span>
-          <span class="kpi-value">{{ d.valorInventarioActual | currency: 'COP' : 'symbol' : '1.0-0' }}</span>
-          <span class="kpi-sub">{{ d.productosConStock || 0 }} productos · {{ d.unidadesInventarioActual || 0 }} unidades</span>
-          <span class="kpi-sub">Valorado al último precio de compra</span>
-        </div>
-      </div>
-
-      <div class="kpi-card accent-blue" *ngIf="d.entradasIniciales > 0">
-        <div class="kpi-icon"><mat-icon>add_box</mat-icon></div>
-        <div class="kpi-info">
-          <span class="kpi-label">Altas sin compra</span>
-          <span class="kpi-value">{{ d.entradasIniciales | currency: 'COP' : 'symbol' : '1.0-0' }}</span>
-          <span class="kpi-sub">Altas de producto, no compras del módulo</span>
-        </div>
-      </div>
-
-      <div class="kpi-card accent-red">
-        <div class="kpi-icon"><mat-icon>receipt_long</mat-icon></div>
-        <div class="kpi-info">
-          <span class="kpi-label">Gastos operativos</span>
-          <span class="kpi-value">{{ d.gastosOperativos | currency: 'COP' : 'symbol' : '1.0-0' }}</span>
-          <span class="kpi-sub">Solo Logística para surtir</span>
-        </div>
-      </div>
-
-      <div class="kpi-card accent-green">
-        <div class="kpi-icon"><mat-icon>savings</mat-icon></div>
-        <div class="kpi-info">
-          <span class="kpi-label">Total invertido histórico</span>
-          <span class="kpi-value">{{ d.totalInvertidoAcumulado | currency: 'COP' : 'symbol' : '1.0-0' }}</span>
-          <span class="kpi-sub">Inicial + compras + gastos operativos</span>
-          <span class="kpi-sub">No incluye el inventario actual</span>
-        </div>
-      </div>
-    </div>
-
     <section class="panel">
       <div class="section-head">
         <div class="section-icon"><mat-icon>calculate</mat-icon></div>
@@ -125,20 +67,61 @@
         </div>
       </div>
 
-      <div class="history-line">
-        <span>Valor del inventario actual (stock × último precio de compra)</span>
-        <strong>{{ d.valorInventarioActual | currency: 'COP' : 'symbol' : '1.0-0' }}</strong>
+      <div class="formula formula-secondary">
+        <div class="formula-box">
+          <span class="formula-label">Inversión en mercancía</span>
+          <strong>{{ d.inversionMercanciaTotal | currency: 'COP' : 'symbol' : '1.0-0' }}</strong>
+          <small>Inicial + compras registradas</small>
+        </div>
+
+        <span class="formula-op">+</span>
+
+        <div class="formula-box">
+          <span class="formula-label">Gastos operativos</span>
+          <strong>{{ d.gastosOperativos | currency: 'COP' : 'symbol' : '1.0-0' }}</strong>
+          <small>Logística para surtir</small>
+        </div>
+
+        <span class="formula-op">=</span>
+
+        <div class="formula-box result">
+          <span class="formula-label">Inversión total</span>
+          <strong>{{ inversionTotal() | currency: 'COP' : 'symbol' : '1.0-0' }}</strong>
+          <small>Mercancía + gastos operativos</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div class="section-icon"><mat-icon>inventory</mat-icon></div>
+        <div class="section-titles">
+          <span class="eyebrow">Mercancía en existencia</span>
+          <h2>Valor del inventario actual</h2>
+        </div>
       </div>
 
-      <div class="history-line">
-        <span>Gastos operativos (Logística para surtir)</span>
-        <strong>{{ d.gastosOperativos | currency: 'COP' : 'symbol' : '1.0-0' }}</strong>
+      <div class="formula">
+        <div class="formula-box">
+          <span class="formula-label">A precio de compra</span>
+          <strong>{{ d.valorInventarioActual | currency: 'COP' : 'symbol' : '1.0-0' }}</strong>
+          <small>{{ d.productosConStock || 0 }} productos · {{ d.unidadesInventarioActual || 0 }} unidades</small>
+        </div>
+
+        <div class="formula-box">
+          <span class="formula-label">A precio de venta</span>
+          <strong>{{ d.valorInventarioVenta | currency: 'COP' : 'symbol' : '1.0-0' }}</strong>
+          <small>Según el precio de venta de cada producto</small>
+        </div>
+
+        <div class="formula-box positive">
+          <span class="formula-label">Ganancia potencial</span>
+          <strong>{{ gananciaPotencial() | currency: 'COP' : 'symbol' : '1.0-0' }}</strong>
+          <small>Diferencia venta − compra</small>
+        </div>
       </div>
 
-      <div class="history-line total">
-        <span>Total invertido histórico</span>
-        <strong>{{ d.totalInvertidoAcumulado | currency: 'COP' : 'symbol' : '1.0-0' }}</strong>
-      </div>
+      <p class="panel-note">Valor independiente del stock actual; no se suma a la inversión.</p>
     </section>
 
     <div class="two-col">
@@ -253,8 +236,8 @@
         <div class="section-head compact">
           <div class="section-icon small red"><mat-icon>category</mat-icon></div>
           <div class="section-titles">
-            <span class="eyebrow">{{ gastos().length }} subcategoría(s)</span>
-            <h3>Gastos operativos por subcategoría</h3>
+            <span class="eyebrow">{{ gastosDetalle().length }} gasto(s) · {{ gastos().length }} subcategoría(s)</span>
+            <h3>Gastos operativos</h3>
           </div>
         </div>
         <span class="action-chip" [class.open]="showGastos()">
@@ -264,7 +247,7 @@
       </button>
 
       <div class="collapse-body" *ngIf="showGastos()">
-        <div class="expense-list" *ngIf="gastos().length > 0; else sinGastos">
+        <div class="expense-list" *ngIf="gastos().length > 0">
           <div class="expense-row" *ngFor="let g of gastos()">
             <div class="expense-top">
               <span class="expense-name">{{ g.categoria }}</span>
@@ -274,6 +257,29 @@
               <div class="expense-fill" [style.width.%]="g.pct"></div>
             </div>
           </div>
+        </div>
+
+        <div class="table-wrap gastos-table" *ngIf="gastosDetalle().length > 0; else sinGastos">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Descripción</th>
+                <th>Subcategoría</th>
+                <th>Registrado por</th>
+                <th class="text-right">Monto</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let g of gastosDetalle()">
+                <td class="cell-date">{{ fechaGasto(g) | date:'dd/MM/yyyy':'UTC' }}</td>
+                <td><strong>{{ g.descripcion || '—' }}</strong></td>
+                <td>{{ g.subcategoriaGastoNombre || '—' }}</td>
+                <td>{{ g.nombreUsuario || '—' }}</td>
+                <td class="text-right cell-money">{{ g.monto | currency: 'COP' : 'symbol' : '1.0-0' }}</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
         <ng-template #sinGastos>
@@ -287,12 +293,12 @@
       <div>
         <strong>Cómo se calcula:</strong> la inversión inicial es el valor del stock al corte.
         Las <strong>compras registradas</strong> salen del módulo <strong>Compras</strong> y no
-        afectan la caja del vendedor. El <strong>valor del inventario actual</strong> es el stock
-        que hoy está en el local multiplicado por el último precio de compra; es un valor de
-        reposición y no se suma al total invertido. Las <strong>entradas iniciales</strong> son
-        altas de producto con stock inicial y no son compras del módulo; solo se muestran si
-        existen. Las compras migradas de gastos no tienen productos porque el gasto original no
-        los detallaba. En gastos operativos solo se cuenta la categoría Logística para surtir.
+        afectan la caja del vendedor. Las <strong>entradas iniciales</strong> son altas de
+        producto con stock inicial y no son compras del módulo. La <strong>inversión total</strong>
+        suma la inversión en mercancía (inicial + compras + entradas) más los gastos operativos de
+        la categoría Logística para surtir. El <strong>valor del inventario actual</strong> es
+        independiente: se muestra a precio de compra (último costo) y a precio de venta (según
+        cada producto); no se suma a la inversión.
       </div>
     </section>
   </ng-container>

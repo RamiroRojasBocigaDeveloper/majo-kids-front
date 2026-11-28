@@ -57,6 +57,7 @@ export interface GastoResponse {
   monto: number;
   descripcion: string;
   categoriaGastoNombre: string;
+  subcategoriaGastoNombre?: string;
   nombreUsuario: string;
   createdAt: string;
   fechaRegistroManual?: string;
@@ -80,9 +81,11 @@ export interface EstadisticasInversionResponse {
   totalInvertidoPeriodo: number;
   totalInvertidoAcumulado: number;
   valorInventarioActual: number;
+  valorInventarioVenta: number;
   unidadesInventarioActual: number;
   productosConStock: number;
   gastosOperativosPorSubcategoria: { [subcategoria: string]: number };
+  gastosOperativosDetalle: GastoResponse[];
   comprasPorProducto: InversionProducto[];
   entradasInicialesPorProducto: InversionProducto[];
   productosConSaldoInicial: number;

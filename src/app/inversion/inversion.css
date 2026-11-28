@@ -82,7 +82,9 @@
 .inversion-page .formula-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--subtle-text); }
 .inversion-page .formula-box strong { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.4px; color: var(--dark-text); font-variant-numeric: tabular-nums; }
 .inversion-page .formula-box.result strong { color: var(--primary-pink); }
+.inversion-page .formula-box.positive strong { color: #2e7d32; }
 .inversion-page .formula-box small { font-size: 11px; color: var(--subtle-text); }
+.inversion-page .formula-secondary { margin-top: 20px; padding-top: 18px; border-top: 1px dashed var(--border-color); }
 .inversion-page .formula-op { display: flex; align-items: center; justify-content: center; font-size: 1.6rem; font-weight: 800; color: var(--primary-pink); }
 .inversion-page .history-line {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
@@ -120,6 +122,7 @@
 .inversion-page .two-col { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
 .inversion-page .two-col .panel { margin-bottom: 20px; min-width: 0; }
 .inversion-page .table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border-color); }
+.inversion-page .gastos-table { margin-top: 18px; }
 .inversion-page .data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
 .inversion-page .data-table thead th {
   text-align: left; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px;

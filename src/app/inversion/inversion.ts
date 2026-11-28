@@ -5,7 +5,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { ReporteService, EstadisticasInversionResponse, InversionProducto } from '../reportes/reporte';
+import { ReporteService, EstadisticasInversionResponse, InversionProducto, GastoResponse } from '../reportes/reporte';
 import { CompraMercancia, CompraMercanciaService } from '../compras-mercancia/compra-mercancia';
 import { ToastService } from '../shared/toast.service';
 
@@ -47,6 +47,22 @@ export class Inversion implements OnInit {
       .map((g) => ({ ...g, pct: (g.monto / max) * 100 }))
       .sort((a, b) => b.monto - a.monto);
   });
+
+  gastosDetalle = computed<GastoResponse[]>(() => this.data()?.gastosOperativosDetalle ?? []);
+
+  inversionTotal = computed(() => {
+    const d = this.data();
+    return (d?.inversionMercanciaTotal ?? 0) + (d?.gastosOperativos ?? 0);
+  });
+
+  gananciaPotencial = computed(() => {
+    const d = this.data();
+    return (d?.valorInventarioVenta ?? 0) - (d?.valorInventarioActual ?? 0);
+  });
+
+  fechaGasto(gasto: GastoResponse): string {
+    return gasto.fechaRegistroManual || gasto.createdAt;
+  }
 
   ngOnInit() {
     this.cargar();
