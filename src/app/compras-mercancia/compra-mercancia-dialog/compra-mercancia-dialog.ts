@@ -5,6 +5,7 @@ import { MatDialogModule, MatDialogRef, MatDialog } from '@angular/material/dial
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
+import { MatAutocompleteModule, MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDatepickerModule } from '@angular/material/datepicker';
@@ -26,6 +27,7 @@ import { CompraMercanciaRequest, MetodoPagoCompra } from '../compra-mercancia';
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
+    MatAutocompleteModule,
     MatButtonModule,
     MatIconModule,
     MatDatepickerModule
@@ -94,11 +96,19 @@ import { CompraMercanciaRequest, MetodoPagoCompra } from '../compra-mercancia';
 
             <mat-form-field appearance="outline" class="producto-field">
               <mat-label>Producto</mat-label>
-              <mat-select formControlName="productoId" (selectionChange)="onProductoChange(i)">
-                <mat-option *ngFor="let p of productos" [value]="p.id">
+              <input matInput
+                     formControlName="productoBusqueda"
+                     [matAutocomplete]="autoP"
+                     placeholder="Buscar por nombre o referencia..."
+                     (input)="onProductoInput(i)">
+              <mat-icon matSuffix>search</mat-icon>
+              <mat-autocomplete #autoP="matAutocomplete"
+                                [displayWith]="mostrarProducto"
+                                (optionSelected)="onProductoSeleccionado(i, $event)">
+                <mat-option *ngFor="let p of productosFiltrados(i)" [value]="p">
                   {{ p.nombre }} ({{ p.referencia }}) · stock {{ p.stockActual }}
                 </mat-option>
-              </mat-select>
+              </mat-autocomplete>
             </mat-form-field>
 
             <button mat-icon-button type="button" class="remove-btn"
@@ -225,7 +235,11 @@ export class CompraMercanciaDialog implements OnInit {
         this.productos = res.filter(p => p.activo !== false);
         if (seleccionarId && this.lineas.length > 0) {
           const ultimaLinea = this.lineas.at(this.lineas.length - 1) as FormGroup;
+          const producto = this.productos.find(p => p.id === seleccionarId);
           ultimaLinea.get('productoId')?.setValue(seleccionarId);
+          if (producto) {
+            ultimaLinea.get('productoBusqueda')?.setValue(producto, { emitEvent: false });
+          }
           this.onProductoChange(this.lineas.length - 1);
         }
       },
@@ -258,6 +272,7 @@ export class CompraMercanciaDialog implements OnInit {
   private crearLinea(): FormGroup {
     return this.fb.group({
       productoId: [null, Validators.required],
+      productoBusqueda: [''],
       cantidad: [1, [Validators.required, Validators.min(1)]],
       costoUnitario: [null, [Validators.required, Validators.min(1)]],
       precioVenta: [null, [Validators.min(0)]]
@@ -271,6 +286,37 @@ export class CompraMercanciaDialog implements OnInit {
   quitarLinea(index: number) {
     if (this.lineas.length > 1) {
       this.lineas.removeAt(index);
+    }
+  }
+
+  productosFiltrados(index: number): Producto[] {
+    const raw = this.lineas.at(index)?.get('productoBusqueda')?.value;
+    const texto = (typeof raw === 'string' ? raw : '').trim().toLowerCase();
+    if (!texto) return this.productos;
+    return this.productos.filter(p =>
+      (p.nombre || '').toLowerCase().includes(texto) ||
+      (p.referencia || '').toLowerCase().includes(texto)
+    );
+  }
+
+  mostrarProducto(producto: Producto | string | null): string {
+    if (!producto) return '';
+    if (typeof producto === 'string') return producto;
+    return `${producto.nombre} (${producto.referencia})`;
+  }
+
+  onProductoSeleccionado(index: number, event: MatAutocompleteSelectedEvent) {
+    const linea = this.lineas.at(index) as FormGroup;
+    const producto = event.option.value as Producto;
+    linea.get('productoId')?.setValue(producto.id);
+    linea.get('productoBusqueda')?.setValue(producto, { emitEvent: false });
+    this.onProductoChange(index);
+  }
+
+  onProductoInput(index: number) {
+    const linea = this.lineas.at(index) as FormGroup;
+    if (typeof linea.get('productoBusqueda')?.value === 'string') {
+      linea.get('productoId')?.setValue(null);
     }
   }
 
